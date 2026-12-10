@@ -1,0 +1,32 @@
+.receipt { display: none; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  .receipt, .receipt * { visibility: visible !important; }
+
+  .receipt {
+    display: block !important;
+    position: fixed;
+    left: 0; top: 0;
+    width: 80mm;
+    padding: 6mm 5mm;
+    background: #fff;
+    color: #000;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .receipt .center { text-align: center; }
+  .receipt .shop-name { font-size: 17px; font-weight: 800; letter-spacing: .5px; }
+  .receipt .shop-sub { font-size: 10px; }
+  .receipt .divider { border-top: 1px dashed #000; margin: 5px 0; }
+  .receipt .divider-solid { border-top: 1px solid #000; margin: 5px 0; }
+  .receipt table { width: 100%; border-collapse: collapse; font-size: 10px; }
+  .receipt th, .receipt td { padding: 2px 0; text-align: left; }
+  .receipt th.right, .receipt td.right { text-align: right; }
+  .receipt .total-row { font-size: 13px; font-weight: 800; }
+  .receipt .footer { margin-top: 8px; font-size: 9px; text-align: center; }
+  .receipt .barcode { text-align: center; letter-spacing: 2px; margin-top: 6px; font-size: 12px; }
+
+  @page { size: 80mm auto; margin: 0; }
+}

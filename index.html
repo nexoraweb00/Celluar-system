@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nethsara Cellular — POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">NC</div>
+        <div>
+          <h1>Nethsara</h1>
+          <span>Cellular POS</span>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-tab="dashboard"><span>📊</span> Dashboard</button>
+        <button class="nav-btn" data-tab="stock"><span>📦</span> Stock</button>
+        <button class="nav-btn" data-tab="sell"><span>🛒</span> Sell</button>
+        <button class="nav-btn" data-tab="sales"><span>🧾</span> Sales History</button>
+        <button class="nav-btn" data-tab="settings"><span>⚙️</span> Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="time" id="clock"></div>
+        <div class="powered">Powered by Nethsara</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="tab active">
+        <header class="page-head">
+          <div>
+            <h2>Dashboard</h2>
+            <p>Overview of your shop performance</p>
+          </div>
+          <div class="date-badge" id="todayDate"></div>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card purple">
+            <div class="stat-icon">💰</div>
+            <div>
+              <span>Today Sales</span>
+              <h3 id="statTodaySales">Rs. 0</h3>
+            </div>
+          </div>
+          <div class="stat-card cyan">
+            <div class="stat-icon">📦</div>
+            <div>
+              <span>Stock Items</span>
+              <h3 id="statStockItems">0</h3>
+            </div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">🧾</div>
+            <div>
+              <span>Total Orders</span>
+              <h3 id="statTotalOrders">0</h3>
+            </div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-icon">⚠️</div>
+            <div>
+              <span>Low Stock</span>
+              <h3 id="statLowStock">0</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Recent Sales</h3>
+            <div id="recentSalesList" class="recent-list"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Low Stock Alert</h3>
+            <div id="lowStockList" class="recent-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STOCK -->
+      <section id="stock" class="tab">
+        <header class="page-head">
+          <div>
+            <h2>Stock Management</h2>
+            <p>Add, edit and manage your inventory</p>
+          </div>
+          <button class="btn primary" id="openAddProduct">➕ Add Product</button>
+        </header>
+
+        <div class="card">
+          <div class="search-bar">
+            <input type="text" id="stockSearch" placeholder="🔍 Search products by name, brand or IMEI..." />
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Brand</th>
+                  <th>IMEI / SKU</th>
+                  <th>Cost</th>
+                  <th>Price</th>
+                  <th>Qty</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="stockTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELL (POS) -->
+      <section id="sell" class="tab">
+        <header class="page-head">
+          <div>
+            <h2>Point of Sale</h2>
+            <p>Select products & complete the sale</p>
+          </div>
+        </header>
+
+        <div class="pos-grid">
+          <div class="card pos-products">
+            <h3 class="card-title">Products</h3>
+            <input type="text" id="posSearch" placeholder="🔍 Search products..." class="pos-search" />
+            <div id="posProductList" class="pos-product-list"></div>
+          </div>
+
+          <div class="card pos-cart">
+            <h3 class="card-title">🛒 Cart</h3>
+            <div class="customer-form">
+              <input type="text" id="custName" placeholder="Customer Name" />
+              <input type="text" id="custPhone" placeholder="Phone Number" />
+            </div>
+            <div id="cartList" class="cart-list">
+              <p class="empty-msg">Cart is empty</p>
+            </div>
+            <div class="cart-totals">
+              <div class="row"><span>Subtotal</span><span id="cartSubtotal">Rs. 0</span></div>
+              <div class="row">
+                <span>Discount (Rs.)</span>
+                <input type="number" id="cartDiscount" value="0" min="0" />
+              </div>
+              <div class="row total"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
+              <select id="paymentMethod" class="payment-select">
+                <option value="Cash">💵 Cash</option>
+                <option value="Card">💳 Card</option>
+                <option value="Online">📱 Online Transfer</option>
+              </select>
+              <button class="btn primary big" id="checkoutBtn">🧾 Complete Sale & Print Bill</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SALES HISTORY -->
+      <section id="sales" class="tab">
+        <header class="page-head">
+          <div>
+            <h2>Sales History</h2>
+            <p>All completed transactions</p>
+          </div>
+        </header>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Payment</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="salesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="settings" class="tab">
+        <header class="page-head">
+          <div>
+            <h2>Shop Settings</h2>
+            <p>Customize your shop info for the bill</p>
+          </div>
+        </header>
+        <div class="card">
+          <div class="settings-form">
+            <label>Shop Name<input type="text" id="setShopName" /></label>
+            <label>Phone<input type="text" id="setPhone" /></label>
+            <label>Address<input type="text" id="setAddress" /></label>
+            <label>Bill Footer Message<input type="text" id="setFooter" /></label>
+            <button class="btn primary" id="saveSettings">💾 Save Settings</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <h3 id="modalTitle">Add Product</h3>
+      <input type="hidden" id="editId" />
+      <label>Product Name<input type="text" id="pName" /></label>
+      <label>Brand<input type="text" id="pBrand" /></label>
+      <label>IMEI / SKU<input type="text" id="pImei" /></label>
+      <div class="row-2">
+        <label>Cost Price<input type="number" id="pCost" /></label>
+        <label>Selling Price<input type="number" id="pPrice" /></label>
+      </div>
+      <label>Quantity<input type="number" id="pQty" /></label>
+      <div class="modal-actions">
+        <button class="btn ghost" id="closeModal">Cancel</button>
+        <button class="btn primary" id="saveProduct">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bill / Receipt (hidden, prints only) -->
+  <div id="receipt" class="receipt"></div>
+
+  <script type="module" src="js/storage.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+  <script type="module" src="js/stock.js"></script>
+  <script type="module" src="js/sell.js"></script>
+  <script type="module" src="js/bill.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

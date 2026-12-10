@@ -1,0 +1,16 @@
+{
+  "name": "Nethsara Cellular POS",
+  "short_name": "Nethsara POS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b1a",
+  "theme_color": "#7c5cff",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

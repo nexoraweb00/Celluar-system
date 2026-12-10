@@ -10,19 +10,24 @@ window.renderSalesHistory = renderSalesHistory;
 
 document.addEventListener('DOMContentLoaded', async () => {
 
-  // Navigation
-  document.querySelectorAll('.nav-btn').forEach(btn => {
+  // Navigation (Desktop + Mobile)
+  const navButtons = document.querySelectorAll('.nav-btn, .mobile-nav-btn');
+  
+  navButtons.forEach(btn => {
     btn.addEventListener('click', async () => {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+     
+      navButtons.forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      
       btn.classList.add('active');
-      document.getElementById(btn.dataset.tab).classList.add('active');
+      const tabId = btn.dataset.tab;
+      document.getElementById(tabId).classList.add('active');
 
-      if (btn.dataset.tab === 'dashboard') await renderDashboard();
-      if (btn.dataset.tab === 'stock') await renderStock();
-      if (btn.dataset.tab === 'sell') await renderPosProducts();
-      if (btn.dataset.tab === 'sales') await renderSalesHistory();
-      if (btn.dataset.tab === 'settings') await loadSettings();
+      if (tabId === 'dashboard') await renderDashboard();
+      if (tabId === 'stock') await renderStock();
+      if (tabId === 'sell') await renderPosProducts();
+      if (tabId === 'sales') await renderSalesHistory();
+      if (tabId === 'settings') await loadSettings();
     });
   });
 
